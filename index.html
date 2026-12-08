@@ -24,8 +24,8 @@ header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justif
 h1{font-size:clamp(22px,5.5vw,30px);line-height:1.05;letter-spacing:-.02em;margin:0}
 .sub{font-size:14px;opacity:.85;margin-top:4px}
 .ring text{fill:currentColor;font-family:"IBM Plex Sans",sans-serif}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{font:inherit;font-size:13px;min-height:60px;border:0;background:none;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:2px;cursor:pointer;position:relative}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{font:inherit;font-size:12.5px;min-height:60px;border:0;background:none;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:2px;cursor:pointer;position:relative}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{color:var(--acc);font-weight:700}
 .tabs button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--acc);border-radius:0 0 3px 3px}
@@ -170,18 +170,33 @@ body.timing{padding-bottom:150px}
 .cell.blank{border:0;background:none;cursor:default}
 textarea{font:inherit;font-size:16px;width:100%;min-height:64px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;margin-top:12px;resize:vertical}
 .note{font-size:14px;margin-top:8px}.note summary{cursor:pointer;min-height:36px;color:var(--mute)}
-@media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}.tabs{max-width:none;justify-content:center;grid-template-columns:repeat(5,minmax(0,200px))}.tabs button{display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;min-height:52px}.tabs .bdg{position:static}.tabs button.on::before{top:auto;bottom:0;border-radius:3px 3px 0 0}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#tbar{left:auto;right:16px;bottom:16px;width:360px}.cell{aspect-ratio:auto;min-height:64px}}
+@media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}.tabs{max-width:none;justify-content:center;grid-template-columns:repeat(6,minmax(0,180px))}.tabs button{display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;min-height:52px}.tabs .bdg{position:static}.tabs button.on::before{top:auto;bottom:0;border-radius:3px 3px 0 0}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#tbar{left:auto;right:16px;bottom:16px;width:360px}.cell{aspect-ratio:auto;min-height:64px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .btag{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:light-dark(#efe9ff,#2c2545);color:light-dark(#5b3fc4,#c9b6ff);vertical-align:middle;white-space:nowrap}.nx{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}.nx:last-child{border-bottom:0}.nx a{color:var(--ink);font-weight:600;text-decoration:none}.nx a:hover{text-decoration:underline}.nx.done a{color:var(--mute);text-decoration:line-through}.nxc{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--grn);font-weight:800;cursor:pointer;margin-top:2px}.nx.done .nxc{background:light-dark(#e3f5ec,#1c3a2c);border-color:var(--grn)}
+.ncompose{display:flex;flex-direction:column;gap:8px}.ntext{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;min-height:84px}
+.ntagin,#nq{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px;box-sizing:border-box}.ntagin{width:100%}
+.nsug,.ndraftg,.nfilt,.ntags{display:flex;flex-wrap:wrap;gap:6px}.ndraftg:empty,.nsug:empty{display:none}
+.ntag{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;min-height:30px}.ntag span{opacity:.7;margin-left:2px}.ntag.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}.ntag.sug{border-style:dashed}
+.nrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn.acc{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.ntools{display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap}.ntools #nq{flex:1;min-width:160px}.nchk{display:flex;gap:6px;align-items:center;margin:2px 0 8px}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.ncard.pin{border-color:var(--ylw);box-shadow:inset 3px 0 0 var(--ylw)}.ncard.fromq{border-style:dashed}
+.nbody{font-size:15px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}.nbody code{background:var(--paper);padding:1px 5px;border-radius:5px;font-size:.92em}.nbody a{color:var(--acc)}.ntag-in{color:var(--acc);font-weight:600}
+.nfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.nacts{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.nacts:empty{display:none}
+.nact{font:inherit;font-size:13px;background:none;border:0;color:var(--mute);padding:6px 8px;border-radius:8px;cursor:pointer;min-height:34px}.nact:hover{background:var(--paper);color:var(--ink)}.nact.del:hover{color:var(--red)}
+.nsrc{font:inherit;font-size:13px;background:none;border:0;padding:6px 0 0;color:var(--acc);cursor:pointer;text-align:left}
+.ncard.editing{display:flex;flex-direction:column;gap:8px}
+.ntoast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:60;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px #0005;font-size:14px}.ntoast[hidden]{display:none}.ntoast .btn{background:transparent;color:var(--card);border-color:currentColor;min-height:32px}
+.nbtn{min-width:44px;font-size:18px;padding:0 10px}
 </style>
 </head>
 <body>
-<header><div class="in"><div><h1>A2Z Visual Studio</h1><div class="sub" id="sub"></div><div class="sync" id="sync" data-s="local">Saved on this device only</div></div><div class="hbtns"><button class="btn" data-act="opts" id="bopt">Options</button><div id="hring"></div></div></div></header>
+<header><div class="in"><div><h1>A2Z Visual Studio</h1><div class="sub" id="sub"></div><div class="sync" id="sync" data-s="local">Saved on this device only</div></div><div class="hbtns"><button class="btn nbtn" data-act="note" aria-label="Write a note" title="Write a note">✎</button><button class="btn" data-act="opts" id="bopt">Options</button><div id="hring"></div></div></div></header>
 <nav class="tabs" id="tabs" aria-label="Sections">
 <button data-nav="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Today</button>
 <button data-nav="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Journey</button>
 <button data-nav="learn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Learn</button>
 <button data-nav="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 0 0-9 3M20 12a8 8 0 0 1-14 5"/></svg>Review<span class="bdg" id="bdg" hidden></span></button>
+<button data-nav="notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>Notes</button>
 <button data-nav="stats"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</button>
 </nav>
 <main class="wrap">
@@ -221,6 +236,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;border-radius:10
 <div class="stack" id="tlist"></div>
 </section>
 <section class="view" id="v-review" hidden></section>
+<section class="view" id="v-notes" hidden></section>
 <section class="view" id="v-stats" hidden></section>
 </main>
 <div id="tbar" hidden></div>
@@ -288,7 +304,7 @@ const TC=i=>`hsl(${(i*47+210)%360} 62% 50%)`;
 const START=new Date(2026,10,23),DAY=864e5,GAP=[1,3,7,21];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=o=>{o=o&&typeof o==='object'?o:{};for(const k of ['q','c','j','dd','t','act','off','mv','n','cs','cr','cn','xy','jt','js','sa','nx'])if(!o[k]||typeof o[k]!=='object')o[k]={};for(const k of Object.keys(o))if(/^\d+$/.test(k)){if(o[k]&&o[k].s)o.q[k]=o[k];delete o[k]}return o};
+const norm=o=>{o=o&&typeof o==='object'?o:{};for(const k of ['q','c','j','dd','t','act','off','mv','n','cs','cr','cn','xy','jt','js','sa','nx','nt'])if(!o[k]||typeof o[k]!=='object')o[k]={};for(const k of Object.keys(o))if(/^\d+$/.test(k)){if(o[k]&&o[k].s)o.q[k]=o[k];delete o[k]}return o};
 let S={};
 try{S=JSON.parse(localStorage.getItem('a2z-v1')||'{}')}catch(e){S={}}
 S=norm(S);
@@ -328,7 +344,7 @@ Q.forEach(q=>{q[6]=q[4]});
 let CAL=[],tStart=[],N=30,PL=[],optLen=0,bkOpen=false,bkMsg='',rsKey='';
 const rbtn=(key,label,cls)=>`<button class="btn${cls?' '+cls:''}" data-reset="${key}">${rsKey===key?'Tap again to confirm':label}</button>`;
 function clearQ(id){delete S.q[id];delete S.sa[id];delete S.t[id];delete S.n[id];if(S.run&&S.run.id===id)S.run=null}
-function doReset(key){rsKey='';if(key==='all'){S=norm({});focusId=null;afterSched();return}if(key==='day'){const d=viewDay;dayQs(d).forEach(q=>clearQ(q[0]));delete S.c[d];delete S.j[d];delete S.dd[d];for(const k of Object.keys(S.jt))if(k.startsWith(d+':'))delete S.jt[k];for(const k of Object.keys(S.js))if(k.startsWith(d+':'))delete S.js[k];{const dt=iso(dateOf(d));for(const k of Object.keys(S.cs))if(S.cs[k]===dt){delete S.cs[k];delete S.cr[k]}}}else if(key.startsWith('topic:')){const i=+key.slice(6);Q.filter(q=>q[1]===i).forEach(q=>clearQ(q[0]))}else if(key.startsWith('q:'))clearQ(+key.slice(2));pruneAct();save();renderAll()}
+function doReset(key){rsKey='';if(key==='all'){const keepNotes=S.nt;S=norm({});S.nt=keepNotes||{};focusId=null;afterSched();return}if(key==='day'){const d=viewDay;dayQs(d).forEach(q=>clearQ(q[0]));delete S.c[d];delete S.j[d];delete S.dd[d];for(const k of Object.keys(S.jt))if(k.startsWith(d+':'))delete S.jt[k];for(const k of Object.keys(S.js))if(k.startsWith(d+':'))delete S.js[k];{const dt=iso(dateOf(d));for(const k of Object.keys(S.cs))if(S.cs[k]===dt){delete S.cs[k];delete S.cr[k]}}}else if(key.startsWith('topic:')){const i=+key.slice(6);Q.filter(q=>q[1]===i).forEach(q=>clearQ(q[0]))}else if(key.startsWith('q:'))clearQ(+key.slice(2));pruneAct();save();renderAll()}
 const typeOf=(k,n)=>k===n?'Final revision':k%7===0?'Revision':'Learn';
 const learnDays=(from,n)=>{const a=[];for(let k=from;k<=n;k++)if(typeOf(k,n)==='Learn')a.push(k);return a};
 function buildPlan(){N=Math.min(60,Math.max(10,Math.round(+S.len||30)));PL=[];for(let k=1;k<=N;k++){const src=P[Math.min(29,Math.floor((k-1)*30/N))],ty=typeOf(k,N),span=ty==='Final revision'?'the whole plan':`Days ${Math.max(1,k-6)} to ${k-1}`;
@@ -548,8 +564,8 @@ button{width:30px;height:30px;flex:none;border-radius:8px;border:1px solid rgba(
   const sub=()=>{if(ft==null||!sel)return;const id=ft,st=sel,nx=d.getElementById('fn').checked,note=d.getElementById('fx').value;rs=false;closeF();finishQ(id,st,note);if(nx&&!S.run){const n=focusQ();if(n)toggleTimer(n[0])}tick2()};
   fs.addEventListener('click',sub);d.addEventListener('keydown',e=>{if(ft==null)return;if(e.key==='Escape')cancelF();else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))sub()});
   const iv=w.setInterval(tick2,1000);w.addEventListener('resize',()=>{if(d.body.classList.contains('f')||osz)return;try{localStorage.setItem('a2z-pip-size',JSON.stringify([w.innerWidth,w.innerHeight]))}catch(e){}});w.addEventListener('pagehide',()=>{w.clearInterval(iv);cancelF();if(pip===w)pip=null});tick2()}
-function renderAll(){renderOpts();renderHeader();renderToday();renderPlan();renderReview();renderStats();renderLearnLists();timerUI();renderBig()}
-const VIEWS=['today','plan','learn','review','stats'];
+function renderAll(){renderOpts();renderHeader();renderToday();renderPlan();renderReview();renderNotes();renderStats();renderLearnLists();timerUI();renderBig()}
+const VIEWS=['today','plan','learn','review','notes','stats'];
 function show(v,push){if(!VIEWS.includes(v))v='today';view=v;VIEWS.forEach(k=>{$('v-'+k).hidden=k!==v});[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.nav===v));if(push){try{if(location.hash!=='#'+v)location.hash=v}catch(e){}try{window.scrollTo(0,0)}catch(e){}}if(v==='learn')draw();if(v==='plan')drawJourney();timerUI()}
 /* ---------- drawing helpers ---------- */
 const C={hi:'var(--hi)',red:'var(--red)',grn:'var(--grn)',blue:'var(--blue)',ink:'var(--ink)',mute:'var(--mute)',card:'var(--card)',line:'var(--line)',paper:'var(--paper)'};
@@ -948,6 +964,125 @@ Object.assign(QV,{'Longest Consecutive Sequence in an Array':['lcseq',1],'Longes
 'Grid unique paths':['grid',1],'Minimum Falling Path Sum':['grid',0],'Triangle':['grid',0],"Ninja's training":['grid',0],
 '0 and 1 Knapsack':['knap',1],'Subset sum equals to target':['knap',0],'Partition equal subset sum':['knap',0],'Count subsets with sum K':['knap',0],'Count partitions with given difference':['knap',0],'Minimum coins':['knap',0],'Target sum':['knap',0],'Unbounded knapsack':['knap',0],
 'Longest Increasing Subsequence':['lis',1],'Largest Divisible Subset':['lis',0],'Longest String Chain':['lis',0],'Longest Bitonic Subsequence':['lis',0],'Number of Longest Increasing Subsequences':['lis',0],'Minimum insertions or deletions to convert string A to B':[null,0]});
+/* ---------- Notes: things to remember, with tags ---------- */
+// S.nt[id] = {x: text, g: [tags], c: created ms, u: updated ms, p: 1 if pinned}
+const NDEF=['dsa','mistake','interview','trick','dbms','os','cn','oop','sql','hr'];
+let nQuery='',nTags=[],nShowQ=true,nShuffle=null,nEdit=null,nUndo=null,nUndoT=null,nTagDraft=[];
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const normTag=t=>String(t||'').trim().replace(/^#+/,'').toLowerCase().replace(/[^a-z0-9+_-]/g,'').slice(0,24);
+const tagsIn=x=>[...String(x).matchAll(/(^|\s)#([A-Za-z0-9+_-]{1,24})/g)].map(m=>normTag(m[2]));
+const uniq=a=>[...new Set(a.filter(Boolean))];
+function nDraftGet(){try{return JSON.parse(localStorage.getItem('a2z-ndraft')||'{}')}catch(e){return {}}}
+function nDraftSet(o){try{localStorage.setItem('a2z-ndraft',JSON.stringify(o))}catch(e){}}
+function nFmt(x){ // escape, then inline `code`, links, #tags, line breaks
+  let h=esc(x);
+  h=h.replace(/`([^`\n]+)`/g,'<code>$1</code>');
+  h=h.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  h=h.replace(/(^|\s)#([A-Za-z0-9+_-]{1,24})/g,'$1<span class="ntag-in">#$2</span>');
+  return h.replace(/\n/g,'<br>');
+}
+const nDate=ms=>{const d=new Date(ms),t=today0(),dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()),diff=Math.round((t-dd)/DAY);return diff===0?'Today':diff===1?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+function qNotes(){ // per-question notes written when finishing a question
+  return Q.filter(q=>S.n[q[0]]&&String(S.n[q[0]]).trim()).map(q=>({id:'q'+q[0],q,x:String(S.n[q[0]]),g:uniq([normTag(SHORT[q[1]]),'question',...tagsIn(S.n[q[0]])]),u:(S.q[q[0]]&&S.q[q[0]].d)?new Date(S.q[q[0]].d).getTime():0,p:0}));
+}
+function allNotes(){
+  const own=Object.entries(S.nt).map(([id,n])=>({id,x:n.x||'',g:n.g||[],u:n.u||n.c||0,c:n.c||0,p:n.p?1:0}));
+  return nShowQ?own.concat(qNotes()):own;
+}
+function tagCounts(list){const m={};list.forEach(n=>n.g.forEach(t=>{m[t]=(m[t]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function nFiltered(){
+  const q=nQuery.trim().toLowerCase();
+  let l=allNotes().filter(n=>nTags.every(t=>n.g.includes(t))&&(!q||n.x.toLowerCase().includes(q)||n.g.some(t=>t.includes(q.replace(/^#/,'')))||(n.q&&n.q[2].toLowerCase().includes(q))));
+  if(nShuffle){const pos=new Map(nShuffle.map((id,i)=>[id,i]));l.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e9)-(pos.has(b.id)?pos.get(b.id):1e9))}
+  else l.sort((a,b)=>b.p-a.p||b.u-a.u);
+  return l;
+}
+function nCard(n){
+  if(nEdit===n.id){const o=S.nt[n.id];return `<div class="ncard editing" data-nid="${n.id}"><textarea class="ntext" id="nedit-x" rows="4">${esc(o.x)}</textarea><input class="ntagin" id="nedit-g" value="${esc((o.g||[]).map(t=>'#'+t).join(' '))}" placeholder="#tags" autocomplete="off" spellcheck="false"><div class="nrow"><button class="btn acc" data-ns="save-edit">Save</button><button class="btn" data-ns="cancel-edit">Cancel</button></div></div>`}
+  const tags=n.g.map(t=>`<button class="ntag${nTags.includes(t)?' on':''}" data-nt="${esc(t)}">#${esc(t)}</button>`).join('');
+  const src=n.q?`<button class="nsrc" data-focus="${n.q[0]}">From your note on: ${esc(n.q[2])} →</button>`:'';
+  const acts=n.q?'':`<button class="nact" data-ns="pin" data-k="${n.id}" aria-label="${n.p?'Unpin':'Pin'}">${n.p?'📌 Pinned':'📌 Pin'}</button><button class="nact" data-ns="edit" data-k="${n.id}">✎ Edit</button><button class="nact del" data-ns="del" data-k="${n.id}">🗑 Delete</button>`;
+  return `<div class="ncard${n.p?' pin':''}${n.q?' fromq':''}"><div class="nbody">${nFmt(n.x)}</div>${src}<div class="nfoot"><div class="ntags">${tags}</div><span class="small">${n.u?nDate(n.u):''}</span></div><div class="nacts">${acts}</div></div>`;
+}
+function renderNoteList(){
+  const el=$('nlist');if(!el)return;const l=nFiltered(),own=Object.keys(S.nt).length;
+  const tc=tagCounts(allNotes());
+  $('nfilt').innerHTML=tc.length?`<button class="ntag${nTags.length?'':' on'}" data-nt="">All</button>`+tc.map(([t,c])=>`<button class="ntag${nTags.includes(t)?' on':''}" data-nt="${esc(t)}">#${esc(t)} <span>${c}</span></button>`).join(''):'';
+  $('ncount').textContent=`${l.length} note${l.length===1?'':'s'}${nTags.length||nQuery?' match':''}`;
+  el.innerHTML=l.length?l.map(nCard).join(''):(own||qNotes().length?`<div class="card empty">No notes match. <button class="btn" data-ns="clear">Clear filters</button></div>`:`<div class="card empty"><b>Nothing here yet.</b><br>Good things to note: a trick that made a question click (“#dp: if the choices are take/skip, think knapsack”), a mistake you keep making (“#mistake: int overflow on sums, use long long”), or an interview line you want to remember (“#interview: say the brute force first”).</div>`);
+  if(nEdit){const t=$('nedit-x');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+}
+function nSuggest(){
+  const have=new Set(nTagDraft),used=tagCounts(allNotes()).map(x=>x[0]);
+  const sug=uniq(used.concat(NDEF)).filter(t=>!have.has(t)&&t!=='question').slice(0,8);
+  $('nsug').innerHTML=sug.map(t=>`<button class="ntag sug" data-nadd="${esc(t)}">+ #${esc(t)}</button>`).join('');
+  $('ndraftg').innerHTML=nTagDraft.map(t=>`<button class="ntag on" data-nrm="${esc(t)}" aria-label="Remove tag ${esc(t)}">#${esc(t)} ✕</button>`).join('');
+}
+function renderNotes(){
+  const v=$('v-notes');if(!v)return;
+  if(!v.dataset.built){
+    const d=nDraftGet();nTagDraft=Array.isArray(d.g)?d.g:[];
+    v.innerHTML=`<h2>Notes</h2><div class="card ncompose"><textarea class="ntext" id="nx" rows="3" placeholder="Something you want to remember… Add #tags anywhere, like #dp or #mistake.">${esc(d.x||'')}</textarea>
+    <div class="ndraftg" id="ndraftg"></div><input class="ntagin" id="ng" placeholder="Add a tag and press Enter" autocomplete="off" spellcheck="false" aria-label="Add a tag">
+    <div class="nsug" id="nsug"></div><div class="nrow"><button class="btn acc" data-ns="add">Save note</button><span class="small">Ctrl + Enter also saves</span></div></div>
+    <div class="ntools"><input type="search" id="nq" placeholder="Search notes" autocomplete="off" aria-label="Search notes"><button class="btn" data-ns="shuffle" id="nshuf">🔀 Shuffle</button><button class="btn" data-ns="export">⬇ Export</button></div>
+    <label class="small nchk"><input type="checkbox" id="nshowq" ${nShowQ?'checked':''}> Include the notes you wrote on questions</label>
+    <div class="nfilt" id="nfilt"></div><div class="small" id="ncount" style="margin:4px 0 8px"></div><div id="nlist"></div><div class="ntoast" id="ntoast" hidden></div>`;
+    v.dataset.built='1';
+    $('nx').addEventListener('input',e=>nDraftSet({x:e.target.value,g:nTagDraft}));
+    $('nx').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();nAdd()}});
+    $('ng').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','||e.key===' '){const t=normTag(e.target.value);if(t||e.key==='Enter'){e.preventDefault()}if(t){nTagDraft=uniq(nTagDraft.concat(t));e.target.value='';nDraftSet({x:$('nx').value,g:nTagDraft});nSuggest()}}else if(e.key==='Backspace'&&!e.target.value&&nTagDraft.length){nTagDraft.pop();nSuggest()}});
+    $('nq').addEventListener('input',e=>{nQuery=e.target.value;renderNoteList()});
+    $('nshowq').addEventListener('change',e=>{nShowQ=e.target.checked;nTags=[];renderNoteList()});
+    v.addEventListener('keydown',e=>{if(e.target.id==='nedit-x'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();nSaveEdit()}});
+  }
+  nSuggest();renderNoteList();
+}
+function nAdd(){
+  const x=$('nx').value.trim(),pending=normTag($('ng').value);
+  if(!x){$('nx').focus();return}
+  const g=uniq(nTagDraft.concat(pending?[pending]:[],tagsIn(x)));const t=Date.now();
+  S.nt[nid()]={x,g,c:t,u:t};
+  $('nx').value='';$('ng').value='';nTagDraft=[];nDraftSet({});nShuffle=null;
+  save();nSuggest();renderNoteList();nToast('Note saved.');
+}
+function nSaveEdit(){
+  const o=S.nt[nEdit];if(!o){nEdit=null;renderNoteList();return}
+  const x=$('nedit-x').value.trim();if(!x){$('nedit-x').focus();return}
+  o.x=x;o.g=uniq(String($('nedit-g').value).split(/[\s,]+/).map(normTag).concat(tagsIn(x)));o.u=Date.now();
+  nEdit=null;save();renderNoteList();nSuggest();
+}
+function nToast(msg,undo){
+  const el=$('ntoast');if(!el)return;clearTimeout(nUndoT);
+  el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button class="btn" data-ns="undo">Undo</button>':''}`;el.hidden=false;
+  nUndoT=setTimeout(()=>{el.hidden=true;nUndo=null},undo?7000:2200);
+}
+function nExport(){
+  const l=Object.entries(S.nt).map(([id,n])=>n).sort((a,b)=>(b.p?1:0)-(a.p?1:0)||(b.u||0)-(a.u||0));
+  const qn=qNotes();
+  let md='# My A2Z notes\n\nExported '+new Date().toLocaleString('en-IN')+'\n\n';
+  l.forEach(n=>{md+='## '+(n.p?'📌 ':'')+new Date(n.c||n.u).toLocaleDateString('en-IN')+((n.g||[]).length?' · '+n.g.map(t=>'#'+t).join(' '):'')+'\n\n'+n.x+'\n\n'});
+  if(qn.length){md+='# Notes on questions\n\n';qn.forEach(n=>{md+='## '+n.q[2]+' · #'+normTag(SHORT[n.q[1]])+'\n\n'+n.x+'\n\n'})}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='a2z-notes.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);nToast('Downloaded a2z-notes.md')}catch(e){nToast('Couldn’t download here. Try from a normal browser tab.')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#v-notes [data-ns],#v-notes [data-nt],#v-notes [data-nadd],#v-notes [data-nrm],[data-act="note"]');if(!b)return;
+  if(b.dataset.act==='note'){show('notes',true);renderNotes();setTimeout(()=>{const t=$('nx');if(t)t.focus()},50);return}
+  if(b.dataset.nadd!==undefined){nTagDraft=uniq(nTagDraft.concat(normTag(b.dataset.nadd)));nDraftSet({x:$('nx').value,g:nTagDraft});nSuggest();return}
+  if(b.dataset.nrm!==undefined){nTagDraft=nTagDraft.filter(t=>t!==b.dataset.nrm);nDraftSet({x:$('nx').value,g:nTagDraft});nSuggest();return}
+  if(b.dataset.nt!==undefined){const t=b.dataset.nt;if(!t)nTags=[];else nTags=nTags.includes(t)?nTags.filter(x=>x!==t):nTags.concat(t);renderNoteList();return}
+  const a=b.dataset.ns,id=b.dataset.k;
+  if(a==='add')return nAdd();
+  if(a==='pin'&&S.nt[id]){S.nt[id].p=S.nt[id].p?0:1;save();renderNoteList();return}
+  if(a==='edit'&&S.nt[id]){nEdit=id;renderNoteList();return}
+  if(a==='cancel-edit'){nEdit=null;renderNoteList();return}
+  if(a==='save-edit')return nSaveEdit();
+  if(a==='del'&&S.nt[id]){nUndo={id,n:S.nt[id]};delete S.nt[id];save();renderNoteList();nSuggest();nToast('Note deleted.',true);return}
+  if(a==='undo'&&nUndo){S.nt[nUndo.id]=nUndo.n;nUndo=null;save();renderNoteList();nSuggest();$('ntoast').hidden=true;return}
+  if(a==='clear'){nTags=[];nQuery='';$('nq').value='';renderNoteList();return}
+  if(a==='shuffle'){if(nShuffle){nShuffle=null;b.textContent='🔀 Shuffle'}else{const ids=allNotes().map(n=>n.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}nShuffle=ids;b.textContent='↩ Newest first'}renderNoteList();return}
+  if(a==='export')return nExport();
+});
 /* ---------- visualizer controller ---------- */
 const cv=()=>(curP&&VX[curP]&&VX[curP].t===curT)?VX[curP]:V[curT];
 let rsT=null,curP='',steps=[],si=0,timer=null,mode='Preorder',spd=1,score={},pred=false,rev=false,lastKey='';
@@ -1022,7 +1157,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-ope
   if(D.act==='bigx'){closeBig();return}
   if(D.act==='pip'){openPip();return}
   if(D.mode){mode=D.mode;renderModes();setCode();build();return}
-  if(D.focus){focusId=+D.focus;renderToday();timerUI();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}return}
+  if(D.focus){focusId=+D.focus;if(view!=='today')show('today',true);renderToday();timerUI();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}return}
   if(D.pm){planMode=D.pm;renderPlan();return}   if(D.nx){const k=D.nx;if(S.nx[k])delete S.nx[k];else S.nx[k]=1;mark();save();renderPlan();return}
   if(D.day){selDay=+D.day;renderPlan();return}
   if(D.go){focusId=null;viewDay=selDay=+D.go;renderToday();renderPlan();show('today',true);return}

@@ -187,6 +187,8 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;border-radius:10
 .ncard.editing{display:flex;flex-direction:column;gap:8px}
 .ntoast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:60;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px #0005;font-size:14px}.ntoast[hidden]{display:none}.ntoast .btn{background:transparent;color:var(--card);border-color:currentColor;min-height:32px}
 .nbtn{min-width:44px;font-size:18px;padding:0 10px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}.tchip{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:34px}.tchip span{color:var(--mute);font-size:12px;margin-left:2px}.tchip.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}.tchip.on span{color:inherit;opacity:.85}.tq-sub{display:block;margin-top:2px}#techres,#techpick{scroll-margin-top:12px}.techtop{font:inherit;font-size:inherit;background:none;border:0;padding:0;color:var(--acc);white-space:nowrap;cursor:pointer}
+.sw button{font-size:14px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -296,6 +298,44 @@ const NEXT=[
   ['m4','Counting Bits',LC('counting-bits'),'E',25,'A tiny DP on bits'],
   ['m5','Missing Number',LC('missing-number'),'E',15,'XOR or sum formula']]},
 ];
+
+// Techniques: a question can have several. [key, label, one-line description, ids]
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const TECH=[
+ ['bt','Backtracking','Try a choice, recurse, undo it, try the next',[33,34,37,38,39,40,41,42,43]],
+ ['rec','Plain recursion','Solve a smaller copy of the same problem; nothing to undo',[32,35,36]],
+ ['greedy','Greedy','Take the best-looking choice at each step and never go back',[...R(90,100),175,176,178]],
+ ['knap','Knapsack (DP)','Take-or-skip each item under a limit: subset sums, coins, partitions',R(195,202)],
+ ['dp1','1D DP','Answer for i depends on a few earlier answers',[181,...R(182,187),212]],
+ ['dpgrid','DP on grids','Paths and costs in a 2D grid or triangle',[188,189,190]],
+ ['dpstock','DP on stocks','Buy/sell with states (holding or not)',R(191,194)],
+ ['lis','LIS family','Longest increasing subsequence and its variations',R(203,207)],
+ ['dpstr','DP on strings','Two strings compared character by character',[...R(208,212),30]],
+ ['hash','Hashing','A hashmap or set for O(1) lookups and counts',[1,2,4,5,166,174,176,180,3]],
+ ['prefix','Prefix sum','Running totals; “sum of a subarray” becomes a difference',[3,4,5,107]],
+ ['bs','Binary search','Halve a sorted search space each step',[...R(6,17),21,22,23,25]],
+ ['bsans','Binary search on answer','Guess the answer, check it, and halve the range',[18,19,20]],
+ ['sw','Sliding window / two pointers','A window that grows and shrinks over an array or string',[3,...R(101,107),89]],
+ ['fast','Fast & slow pointers','Two pointers at different speeds: middles, loops',[77,78,79,81,82,83]],
+ ['ll','Linked list basics','Insert, delete, reverse and traverse nodes',[...R(44,76),80,84,85,86,87,88]],
+ ['mono','Monotonic stack','A stack kept in sorted order to find next greater/smaller',[122,123,124,125,126,127,128,130,132]],
+ ['stack','Stack & queue basics','Build and use stacks and queues',[...R(108,115),129,131]],
+ ['expr','Expression conversion','Infix, prefix and postfix',R(116,121)],
+ ['bfs','Tree BFS (level order)','Visit a tree level by level with a queue',[137,145,147,148,149]],
+ ['dfs','Tree DFS & recursion','Recurse into left and right subtrees',[133,...R(134,136),138,...R(139,144),146,150,151]],
+ ['build','Build a tree','Construct a tree from traversals',[152,153,154,163]],
+ ['bst','BST','Use the left < root < right ordering',R(155,166)],
+ ['heap','Heap / priority queue','Always get the smallest or largest quickly',[...R(167,180)]],
+ ['intervals','Intervals','Sort by start or end, then merge or count overlaps',[96,97,98,99,100]],
+ ['design','Design a data structure','Build a class with the right operations',[108,109,110,111,112,113,114,129,165,177,213,214]],
+ ['trie','Trie','A tree of characters for prefix lookups',[213,214,215]],
+ ['str','String basics','Parsing and building strings',[...R(26,31),216,217,218]],
+ ['math','Maths','Number theory and fast powers',[32,35,219,220,221,18,19]],
+ ['matrix','2D matrix','Questions on a grid of numbers',[22,23,24,25,188,189,190]],
+];
+
+// Questions marked skip (red) in the Dec 7 triage
+const SKIPQ=[19,25,31,35,39,94,117,118,119,120,121,126,132,138,144,179,187,198,204,205,206,207,214,215,217];
 {
 const TOP=["Hashing","Binary Search","Strings (Basic and Medium)","Recursion","Linked-List","Greedy Algorithms","Sliding Window / 2 Pointer","Stack / Queues","Binary Trees","Binary Search Trees","Heaps","Dynamic Programming","Tries","Strings (Advanced Algo)","Maths"];
 const SHORT=["Hashing","Binary Search","Strings","Recursion","Linked List","Greedy","Sliding Window","Stack / Queue","Binary Trees","BST","Heaps","DP","Tries","Strings (Adv)","Maths"];
@@ -443,10 +483,25 @@ function nextHTML(){const dc=x=>({E:'Easy',M:'Medium',H:'Hard'})[x];
  +NEXT.map(g=>{const d=g.q.filter(x=>S.nx[x[0]]).length,m=g.q.reduce((a,x)=>a+x[4],0);return `<h2>${esc(g.t)} <span class="small">${d}/${g.q.length} · about ${Math.round(m/30)/2} h</span></h2><div class="card"><div class="small" style="margin-bottom:8px">${esc(g.w)}</div>${g.q.map(x=>`<div class="nx${S.nx[x[0]]?' done':''}"><button class="nxc" data-nx="${x[0]}" aria-label="Mark ${esc(x[1])} as done">${S.nx[x[0]]?'✓':''}</button><div><a href="${x[2]}" target="_blank" rel="noopener">${esc(x[1])} ↗</a><div class="small">${dc(x[3])} · about ${x[4]} min${x[5]?' · '+esc(x[5]):''}</div></div></div>`).join('')}</div>`}).join('')
  +`<h2>5 · Optional questions from your plan <span class="small">${opt.length} left</span></h2><div class="card"><div class="small" style="margin-bottom:8px">The questions marked optional (🟡) in the Dec 7 triage that you haven't solved yet. Do them only after groups 1 to 3.</div>${opt.length?opt.map(q=>`<button class="qr" data-focus="${q[0]}"><span class="sd"></span><span>${nmq(q)}</span><span class="small">Day ${q[4]}</span></button>`).join(''):'<div class="empty">All done.</div>'}</div>`
  +`<h2>6 · Every week</h2><div class="card"><div class="small">One timed mock: 3 questions you've already solved, in 2 hours, explaining your approach aloud. A LeetCode weekly contest works too. This keeps old questions fresh while you learn new ones.</div></div>`}
+let techSel=(()=>{try{return localStorage.getItem('a2z-tech')||'knap'}catch(e){return 'knap'}})();
+const TBY={};TECH.forEach(t=>t[3].forEach(id=>{(TBY[id]=TBY[id]||[]).push(t[0])}));
+const TLAB=Object.fromEntries(TECH.map(t=>[t[0],t[1]]));
+function techHTML(){
+ const cnt=t=>{const qs=t[3].map(i=>Q.find(q=>q[0]===i)).filter(Boolean);return [qs.filter(isDone).length,qs.length]};
+ const sel=TECH.find(t=>t[0]===techSel)||TECH[0];
+ const chips=TECH.map(t=>{const [d,n]=cnt(t);return `<button class="tchip${t[0]===sel[0]?' on':''}" data-tech="${t[0]}" aria-pressed="${t[0]===sel[0]}">${esc(t[1])} <span>${d}/${n}</span></button>`}).join('');
+ const qs=sel[3].map(i=>Q.find(q=>q[0]===i)).filter(Boolean).sort((a,b)=>a[4]-b[4]||a[0]-b[0]);
+ const [d,n]=cnt(sel),mins=qs.filter(q=>!isDone(q)).reduce((a,q)=>a+q[3],0);
+ const note=sel[0]==='knap'?'<div class="small" style="margin-top:6px">Fractional Knapsack (Greedy, Day '+(Q.find(q=>q[0]===92)||[0,0,0,0,'?'])[4]+') shares the name but is solved greedily, so it is under Greedy.</div>':'';
+ const rows=qs.map(q=>{const v=S.q[q[0]],st=v&&v.s?v.s:'';const other=(TBY[q[0]]||[]).filter(k=>k!==sel[0]).map(k=>TLAB[k]);const opt=OPTQ.includes(q[0])?' · 🟡 optional':SKIPQ.includes(q[0])?' · ❌ skip':'';
+   return `<button class="qr" data-focus="${q[0]}"><span class="sd ${st}"></span><span>${nmq(q)}<span class="small tq-sub">${esc(SHORT[q[1]])}${other.length?' · also '+esc(other.join(', ')):''}${opt}</span></span><span class="small">Day ${q[4]}</span></button>`}).join('');
+ return `<div class="card" id="techpick"><h3>Find questions by technique</h3><div class="small" style="margin-bottom:10px">The plan is ordered by A2Z topic. This view cuts across it: pick a technique to see every question that uses it. The numbers show solved out of total.</div><div class="tchips">${chips}</div></div>
+ <div class="card" id="techres"><h3>${esc(sel[1])} <span class="small">${d} of ${n} solved${mins?' · about '+(Math.round(mins/30)/2)+' h left':''}</span></h3><div class="small">${esc(sel[2])}. <button data-techtop="1" class="techtop">↑ Pick another technique</button></div>${note}<div style="margin-top:8px">${rows}</div></div>`;
+}
 function renderPlan(){const dn=dayNum(),d=selDay,p=PL[d-1],qs=dayQs(d),L=isLearn(d);
   const byDate={};CAL.forEach((c,i)=>{byDate[iso(c)]=i+1});let cells='',cd=addDays(CAL[0],-((CAL[0].getDay()+6)%7));
   while(cd<=CAL[N-1]){const k=byDate[iso(cd)];if(k){const ts=[...new Set(dayQs(k).map(q=>q[1]))];cells+=`<button class="cell${k===d?' sel':''}${k===dn?' now':''}${isLearn(k)?'':' rev'}" data-day="${k}" style="--p:${Math.round(dayPct(k)*100)}%" aria-label="Day ${k}, ${fmt(cd)}"><b>${k}</b><span class="dots">${isLearn(k)?ts.map(t=>`<i style="background:${TC(t)}"></i>`).join(''):'Rev'}</span></button>`}else cells+=S.off[iso(cd)]&&cd>=START?`<div class="cell off">Off</div>`:`<div class="cell blank"></div>`;cd=addDays(cd,1)}
-  $('v-plan').innerHTML=`<div class="sw"><button class="${planMode==='road'?'on':''}" data-pm="road">Roadmap</button><button class="${planMode==='cal'?'on':''}" data-pm="cal">Calendar</button><button class="${planMode==='next'?'on':''}" data-pm="next">After Day 30</button></div>${planMode==='next'?nextHTML():''}<div ${planMode==='road'?'':'hidden'}><div class="card"><h3>Your route through 15 topics</h3><div class="small">Tap a stop to open its step-by-step visualizer. Rings fill as you mark questions.</div><svg id="jsvg"></svg></div></div><div class="cols" ${planMode==='cal'?'':'hidden'}><div><h2>${N} days at a glance</h2><div class="card"><div class="wk">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="hd">${w}</div>`).join('')}${cells}</div><div class="small" style="margin-top:8px">Numbers are plan days, laid out on real dates. Cells fill green as you finish. Dashed days are revision, dotted are days off.</div></div>
+  $('v-plan').innerHTML=`<div class="sw"><button class="${planMode==='road'?'on':''}" data-pm="road">Roadmap</button><button class="${planMode==='cal'?'on':''}" data-pm="cal">Calendar</button><button class="${planMode==='tech'?'on':''}" data-pm="tech">Filter</button><button class="${planMode==='next'?'on':''}" data-pm="next">After 30</button></div>${planMode==='tech'?techHTML():''}${planMode==='next'?nextHTML():''}<div ${planMode==='road'?'':'hidden'}><div class="card"><h3>Your route through 15 topics</h3><div class="small">Tap a stop to open its step-by-step visualizer. Rings fill as you mark questions.</div><svg id="jsvg"></svg></div></div><div class="cols" ${planMode==='cal'?'':'hidden'}><div><h2>${N} days at a glance</h2><div class="card"><div class="wk">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="hd">${w}</div>`).join('')}${cells}</div><div class="small" style="margin-top:8px">Numbers are plan days, laid out on real dates. Cells fill green as you finish. Dashed days are revision, dotted are days off.</div></div>
   <h2>Topics</h2><div class="chips wrapc">${TOP.map((t,i)=>`<button class="chip" data-open="${i}"><i class="dot" style="background:${TC(i)}"></i>${esc(SHORT[i])}<span>D${tStart[i]}</span></button>`).join('')}</div></div>
   <div><h2>Day ${d} · ${fmt(dateOf(d))}</h2><div class="card"><div class="nums"><div><b>${hrs(dsaMin(d)+(L?105:45)+csMin(d))}</b><span>total</span></div><div><b>${L?qs.length:'Mock'}</b><span>${L?'new questions':'+ re-solves'}</span></div><div><b>${Math.round(dayPct(d)*100)}%</b><span>done</span></div></div>
   <div style="margin-top:10px">${L?qs.map(q=>`<div class="li"><span class="sd ${(S.q[q[0]]&&S.q[q[0]].s)||''}"></span><span>${nmq(q)}</span><span class="small">${q[3]}m</span></div>`).join(''):esc(p[6]).split('\n').map(x=>`<div class="li"><span class="sd"></span><span>${x}</span><span></span></div>`).join('')}
@@ -1158,7 +1213,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-ope
   if(D.act==='pip'){openPip();return}
   if(D.mode){mode=D.mode;renderModes();setCode();build();return}
   if(D.focus){focusId=+D.focus;if(view!=='today')show('today',true);renderToday();timerUI();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}return}
-  if(D.pm){planMode=D.pm;renderPlan();return}   if(D.nx){const k=D.nx;if(S.nx[k])delete S.nx[k];else S.nx[k]=1;mark();save();renderPlan();return}
+  if(D.pm){planMode=D.pm;renderPlan();return}   if(D.tech){techSel=D.tech;try{localStorage.setItem('a2z-tech',techSel)}catch(e){}renderPlan();if(window.innerWidth<760){const r=$('techres');if(r)r.scrollIntoView({block:'start'})}return}   if(D.techtop){const r=$('techpick');if(r)r.scrollIntoView({block:'start'});return}   if(D.nx){const k=D.nx;if(S.nx[k])delete S.nx[k];else S.nx[k]=1;mark();save();renderPlan();return}
   if(D.day){selDay=+D.day;renderPlan();return}
   if(D.go){focusId=null;viewDay=selDay=+D.go;renderToday();renderPlan();show('today',true);return}
   if(b.id==='dprev'&&viewDay>1){focusId=null;viewDay--;selDay=viewDay;renderToday();renderPlan();timerUI();return}

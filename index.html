@@ -345,7 +345,7 @@ const TC=i=>`hsl(${(i*47+210)%360} 62% 50%)`;
 const START=new Date(2026,10,23),DAY=864e5,GAP=[1,3,7,21];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=o=>{o=o&&typeof o==='object'?o:{};for(const k of ['q','c','j','dd','t','act','off','mv','n','cs','cr','cn','xy','jt','js','sa','nx','nt'])if(!o[k]||typeof o[k]!=='object')o[k]={};for(const k of Object.keys(o))if(/^\d+$/.test(k)){if(o[k]&&o[k].s)o.q[k]=o[k];delete o[k]}return o};
+const norm=o=>{o=o&&typeof o==='object'?o:{};for(const k of ['q','c','j','dd','t','act','off','mv','n','cs','cr','cn','xy','jt','js','sa','nx','nt'])if(!o[k]||typeof o[k]!=='object')o[k]={};if(!Array.isArray(o.ins))o.ins=[];for(const k of Object.keys(o))if(/^\d+$/.test(k)){if(o[k]&&o[k].s)o.q[k]=o[k];delete o[k]}return o};
 let S={};
 try{S=JSON.parse(localStorage.getItem('a2z-v1')||'{}')}catch(e){S={}}
 S=norm(S);
@@ -387,10 +387,15 @@ const rbtn=(key,label,cls)=>`<button class="btn${cls?' '+cls:''}" data-reset="${
 function clearQ(id){delete S.q[id];delete S.sa[id];delete S.t[id];delete S.n[id];if(S.run&&S.run.id===id)S.run=null}
 function doReset(key){rsKey='';if(key==='all'){const keepNotes=S.nt;S=norm({});S.nt=keepNotes||{};focusId=null;afterSched();return}if(key==='day'){const d=viewDay;dayQs(d).forEach(q=>clearQ(q[0]));delete S.c[d];delete S.j[d];delete S.dd[d];for(const k of Object.keys(S.jt))if(k.startsWith(d+':'))delete S.jt[k];for(const k of Object.keys(S.js))if(k.startsWith(d+':'))delete S.js[k];{const dt=iso(dateOf(d));for(const k of Object.keys(S.cs))if(S.cs[k]===dt){delete S.cs[k];delete S.cr[k]}}}else if(key.startsWith('topic:')){const i=+key.slice(6);Q.filter(q=>q[1]===i).forEach(q=>clearQ(q[0]))}else if(key.startsWith('q:'))clearQ(+key.slice(2));pruneAct();save();renderAll()}
 const typeOf=(k,n)=>k===n?'Final revision':k%7===0?'Revision':'Learn';
-const learnDays=(from,n)=>{const a=[];for(let k=from;k<=n;k++)if(typeOf(k,n)==='Learn')a.push(k);return a};
-function buildPlan(){N=Math.min(60,Math.max(10,Math.round(+S.len||30)));PL=[];for(let k=1;k<=N;k++){const src=P[Math.min(29,Math.floor((k-1)*30/N))],ty=typeOf(k,N),span=ty==='Final revision'?'the whole plan':`Days ${Math.max(1,k-6)} to ${k-1}`;
-  PL.push([k,'',ty,'',k===N?P[29][4]:src[4],k===N?P[29][5]:src[5],ty==='Learn'?'':`Re-solve every question you marked “Saw solution” from ${span} (about 3 h)\nRe-solve the “Hint used” ones you still can't do in 20 min (about 1.5 h)\nTimed mock: 3 random questions from ${span} in 2 h`])}}
-function recalc(){buildPlan();Q.forEach(q=>{const m=S.mv[q[0]];q[4]=Math.min(N,m>=1?m:q[6])});CAL=[];let d=new Date(START);while(CAL.length<N){if(!S.off[iso(d)])CAL.push(d);d=addDays(d,1)}tStart=TOP.map((_,i)=>Math.min(...Q.filter(q=>q[1]===i).map(q=>q[4])))}
+const insList=()=>(Array.isArray(S.ins)?S.ins:[]).slice().sort((a,b)=>a-b);
+const shB=b=>b+insList().filter(i=>i<b).length;
+const d2b=d=>{const L=insList();let bk=0,ii=0;for(let k=1;k<=d;k++){if(ii<L.length&&bk===L[ii]){ii++;if(k===d)return bk}else{bk++;if(k===d)return bk}}return d};
+const learnDays=(from,n)=>{const L=insList(),base=Math.max(1,n-L.length),a=[];let bk=0,ii=0;for(let k=1;k<=n;k++){if(ii<L.length&&bk===L[ii]){ii++;if(k>=from)a.push(k)}else{bk++;if(k>=from&&typeOf(bk,base)==='Learn')a.push(k)}}return a};
+function buildPlan(){const INS=insList(),base=Math.min(60,Math.max(10,Math.round(+S.len||30)));N=base+INS.length;PL=[];let bk=0,ii=0;for(let k=1;k<=N;k++){
+  if(ii<INS.length&&bk===INS[ii]){ii++;PL.push([k,'','Learn','','','No new job-track work today. Clear a carried-over step if you have room.','']);continue}
+  bk++;const src=P[Math.min(29,Math.floor((bk-1)*30/base))],ty=typeOf(bk,base),span=ty==='Final revision'?'the whole plan':`Days ${Math.max(1,k-6)} to ${k-1}`;
+  PL.push([k,'',ty,'',bk===base?P[29][4]:src[4],bk===base?P[29][5]:src[5],ty==='Learn'?'':`Re-solve every question you marked “Saw solution” from ${span} (about 3 h)\nRe-solve the “Hint used” ones you still can't do in 20 min (about 1.5 h)\nTimed mock: 3 random questions from ${span} in 2 h`])}}
+function recalc(){buildPlan();Q.forEach(q=>{const m=S.mv[q[0]];q[4]=Math.min(N,m>=1?m:shB(q[6]))});CAL=[];let d=new Date(START);while(CAL.length<N){if(!S.off[iso(d)])CAL.push(d);d=addDays(d,1)}tStart=TOP.map((_,i)=>Math.min(...Q.filter(q=>q[1]===i).map(q=>q[4])))}
 recalc();
 const dateOf=d=>CAL[d-1];
 const dayInfo=()=>{const t=today0(),ti=iso(t);if(t<CAL[0])return{day:0,off:false};const i=CAL.findIndex(c=>iso(c)===ti);if(i>=0)return{day:i+1,off:false};const j=CAL.findIndex(c=>c>t);return j<0?{day:N+1,off:false}:{day:j+1,off:true}};
@@ -409,6 +414,14 @@ const isDone=q=>!!(S.q[q[0]]&&S.q[q[0]].s);
 const cuState=()=>{const t=today0();if(t<START||!S.off[iso(t)])return null;const inf=dayInfo(),dn=inf.day;if(dn<1||dn>N)return null;const open=Q.filter(q=>q[4]<Math.min(dn,N+1)&&!isDone(q));return open.length?{day:Math.max(...open.map(q=>q[4])),dn}:null};
 const cuQs=c=>{const t=iso(today0());return dayQs(c.day).filter(q=>!isDone(q)||(S.q[q[0]]&&S.q[q[0]].d===t))};
 const cuPct=c=>{const l=cuQs(c);return l.length?l.filter(isDone).length/l.length:1};
+function migrateCU(){const t=today0(),ti=iso(t);if(t<START||!S.off[ti]||S.off[iso(addDays(t,1))])return false;
+ const inf=dayInfo(),dn=inf.day;if(!inf.off||dn<1||dn>N)return false;
+ const dne=q=>!!(S.q[q[0]]&&S.q[q[0]].s),open=Q.filter(q=>q[4]<Math.min(dn,N+1)&&!dne(q));if(!open.length)return false;
+ const cud=Math.max(...open.map(q=>q[4])),b=d2b(cud);
+ S.ins=insList();S.ins.push(b);S.ins.sort((x,y)=>x-y);delete S.off[ti];
+ for(const k of Object.keys(S.mv))if(S.mv[k]>cud)S.mv[k]+=1;
+ open.forEach(q=>{S.mv[q[0]]=cud+1});save();recalc();return true}
+migrateCU();
 {const c=cuState();if(c)viewDay=selDay=c.day}
 
 const isLearn=d=>PL[d-1][2]==='Learn';
@@ -554,6 +567,7 @@ function renderOpts(){const el=$('opts');el.hidden=!optsOpen;if(!optsOpen)return
   el.innerHTML=`<h3>Appearance</h3><div class="seg">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button class="${theme===k?'a on':''}" data-theme-set="${k}">${l}</button>`).join('')}</div>
   <h3>Schedule</h3><div class="small">Plan runs ${sd(CAL[0])} to ${sd(CAL[N-1])}${offs.length?`, with ${offs.length} day${offs.length>1?'s':''} off`:''}. Time off pushes every later day back; nothing is dropped.</div>
   <div class="brow"><button class="btn" data-pause="1">Take a day off</button><button class="btn" data-pause="3">Pause 3 days</button><button class="btn" data-pause="7">Pause 1 week</button>${fut?`<button class="btn" data-act="resume">Resume today</button>`:''}${offs.length?`<button class="btn" data-act="clearoff">Remove all time off</button>`:''}</div>${offs.filter(k=>k>=t).length?`<div class="small" style="margin-top:8px">Days off coming up. Tap one to put it back into the plan:</div><div class="brow">${offs.filter(k=>k>=t).map(k=>`<button class="btn" data-offx="${k}">${fmt(new Date(k+'T00:00:00'))} ✕</button>`).join('')}</div>`:''}
+  ${insList().length?`<div class="small" style="margin-top:8px">Extra catch-up day${insList().length>1?'s':''} in the plan. Removing one returns its questions to the day before it:</div><div class="brow">${(()=>{const L=insList();let out='',bk=0,ii=0;for(let k=1;k<=N;k++){if(ii<L.length&&bk===L[ii]){out+=`<button class="btn" data-rmins="${ii}">Day ${k} · ${fmt(CAL[k-1])} ✕</button>`;ii++}else bk++}return out})()}</div>`:''}
   <h3>Plan length</h3><div class="small">Make the plan longer for lighter days, or shorter for heavier ones. Open questions are re-spread; finished ones stay where they are.</div>
   <div class="brow" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button class="btn" data-len="-5" ${pl-5<10?'disabled':''}>−5</button><button class="btn" data-len="-1" ${pl-1<10?'disabled':''}>−1</button><div style="text-align:center"><b style="font-size:22px">${pl}</b><div class="small">days</div></div><button class="btn" data-len="1" ${pl+1>60?'disabled':''}>+1</button><button class="btn" data-len="5" ${pl+5>60?'disabled':''}>+5</button></div>
   <div class="small" style="margin-top:8px">${pl===N?`Now: ${curp.q} open questions over ${curp.n} learning days, about ${hrs(curp.avg)} of new DSA a day.`:`${pl} days: ${pv.n} learning days, about ${hrs(pv.avg)} of new DSA a day (now ${hrs(curp.avg)}). Ends ${sd(endFor(pl))}.`}</div>
@@ -587,8 +601,8 @@ function pullHTML(c){const op=openSorted();if(!op.length)return '';const T=pullT
   return `${c?`<div style="margin-top:10px"><b>Do more today?</b></div><div class="small">Pick the last question you want to finish today. The rest is spread evenly from Day ${nl} (${fmt(dateOf(nl))}); revision days stay as they are.</div>`:`<h3>Choose what today covers</h3><div class="small">Pick the last question you want to finish today (Day ${T}). Everything after it is spread evenly over the learning days from Day ${nl} (${fmt(dateOf(nl))}). Revision days stay revision days.</div>`}<select data-pullsel="1" aria-label="Last question for today" style="width:100%;margin-top:8px;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">${opts.map((o,i)=>i===def?o.replace('<option ','<option selected '):o).join('')}</select><div class="brow"><button class="btn pri" data-act="pull">Do these today, spread the rest</button></div>`}
 function pullSpread(id){const T=pullTarget(),op=openSorted(),set=[];for(const q of op){set.push(q);if(q[0]===id)break}if(!set.length||set[set.length-1][0]!==id)return;const ids=new Set(set.map(q=>q[0]));set.forEach(q=>{if(T===q[6])delete S.mv[q[0]];else S.mv[q[0]]=T});recalc();const nl=nextLearn(T);if(!nl){afterSched();return}rebalance(nl>replanFrom(T)?replanFrom(T):nl,q=>ids.has(q[0]))}
 function catchUp(d){S.off[iso(cuDate(d))]=1;const keep=viewDay;afterSched();viewDay=selDay=keep;renderAll()}
-function afterSched(){save();recalc();focusId=null;const c=cuState();viewDay=selDay=c?c.day:Math.min(N,Math.max(1,dayNum()));renderAll()}
-function setLength(n){const dn=Math.max(1,dayNum());S.len=n;recalc();const p=rebalPlan(Math.min(n,dn));if(!p.n){afterSched();return}const base=p.days[0]===dn?Q.filter(q=>q[4]===dn&&isDone(q)).reduce((a,q)=>a+q[3],0):0,TT=p.T+base;let i=0,cum=base;p.days.forEach((day,k)=>{const target=TT*(k+1)/p.n;while(i<p.open.length&&(k===p.n-1||cum+p.open[i][3]/2<=target)){const q=p.open[i++];cum+=q[3];if(day===q[6])delete S.mv[q[0]];else S.mv[q[0]]=day}});optLen=0;afterSched()}
+function afterSched(){save();recalc();migrateCU();focusId=null;const c=cuState();viewDay=selDay=c?c.day:Math.min(N,Math.max(1,dayNum()));renderAll()}
+function setLength(n){const dn=Math.max(1,dayNum());S.len=Math.max(10,n-insList().length);recalc();const p=rebalPlan(Math.min(n,dn));if(!p.n){afterSched();return}const base=p.days[0]===dn?Q.filter(q=>q[4]===dn&&isDone(q)).reduce((a,q)=>a+q[3],0):0,TT=p.T+base;let i=0,cum=base;p.days.forEach((day,k)=>{const target=TT*(k+1)/p.n;while(i<p.open.length&&(k===p.n-1||cum+p.open[i][3]/2<=target)){const q=p.open[i++];cum+=q[3];if(day===q[6])delete S.mv[q[0]];else S.mv[q[0]]=day}});optLen=0;afterSched()}
 function pauseDays(n){let d=today0();if(d<START)d=new Date(START);let k=0;while(k<n){if(!S.off[iso(d)]){S.off[iso(d)]=1;k++}d=addDays(d,1)}afterSched()}
 function resume(){const t=iso(today0());for(const k of Object.keys(S.off))if(k>=t)delete S.off[k];afterSched()}
 function carry(d){const n=nextLearn(d);if(!n)return;dayQs(d).filter(q=>!isDone(q)).forEach(q=>{S.mv[q[0]]=n});const keep=d;afterSched();viewDay=selDay=keep;renderAll()}
@@ -1181,6 +1195,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-ope
   if(D.themeSet){theme=D.themeSet;try{localStorage.setItem('a2z-theme',theme)}catch(e){}applyTheme();renderOpts();draw();return}
   if(D.pause){pauseDays(+D.pause);return}
   if(D.act==='resume'){resume();return}
+  if(D.rmins!==undefined&&D.rmins!==''){const L=insList(),idx=+D.rmins,b=L[idx];if(b==null)return;let disp=0,bk=0,ii=0;for(let k=1;k<=N;k++){if(ii<L.length&&bk===L[ii]){if(ii===idx)disp=k;ii++}else bk++}
+    L.splice(idx,1);S.ins=L;for(const kq of Object.keys(S.mv)){if(S.mv[kq]===disp)S.mv[kq]=Math.max(1,disp-1);else if(S.mv[kq]>disp)S.mv[kq]-=1}afterSched();return}
   if(D.offx){delete S.off[D.offx];const k=viewDay;afterSched();viewDay=selDay=Math.min(N,Math.max(1,k));renderAll();return}
   if(D.act==='clearoff'){S.off={};afterSched();return}
   if(D.len){optLen=Math.min(60,Math.max(10,(optLen||N)+(+D.len)));if(optLen===N)optLen=0;renderOpts();return}
